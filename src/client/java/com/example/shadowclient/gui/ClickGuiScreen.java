@@ -227,9 +227,7 @@ public final class ClickGuiScreen extends Screen {
                     if (button == 0) {
                         BoolSetting b = (BoolSetting) r.setting;
                         b.toggle();
-                        if (f.isEnabled()) {
-                            f.onSettingChanged();
-                        }
+                        f.onSettingChanged();
                     }
                 }
                 case NUMBER -> {
@@ -263,7 +261,7 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
         if (dragging != null) {
-            if (dragFeature != null && dragFeature.isEnabled()) {
+            if (dragFeature != null) {
                 dragFeature.onSettingChanged();
             }
             dragging = null;

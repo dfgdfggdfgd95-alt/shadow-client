@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 
 public final class TriggerBot extends Feature {
+    private final NumberSetting range = add(new NumberSetting("Attack range", 3.0, 1.0, 5.0, 0.1));
     private final NumberSetting cooldown = add(new NumberSetting("Cooldown", 0.95, 0.0, 1.0, 0.01));
     private final BoolSetting skipWhileUsing = add(new BoolSetting("Skip while using item", true));
     private final BoolSetting players = add(new BoolSetting("Players", true));
@@ -40,7 +41,7 @@ public final class TriggerBot extends Feature {
         if (skipWhileUsing.get() && player.isUsingItem()) {
             return;
         }
-        Entity target = Targets.combatTargetOnLook(mc, 3.0, players.get(), mobs.get());
+        Entity target = Targets.combatTargetOnLook(mc, range.get(), players.get(), mobs.get());
         if (target == null || player.getAttackStrengthScale(0.0F) < cooldown.getF()) {
             return;
         }

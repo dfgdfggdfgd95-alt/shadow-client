@@ -20,6 +20,7 @@ import com.example.shadowclient.feature.visual.Snowfall;
 import com.example.shadowclient.feature.visual.TargetHud;
 import com.example.shadowclient.feature.visual.Tracers;
 import com.example.shadowclient.util.Targets;
+import com.example.shadowclient.util.Translations;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -60,6 +61,11 @@ public final class FeatureManager {
         list.add(new ClickGuiFeature());
         features = list.toArray(new Feature[0]);
         load();
+        for (Feature feature : features) {
+            if (feature instanceof HudOverlay hud) {
+                Translations.setUkrainian(hud.useUkrainianLanguage());
+            }
+        }
         rebuildBinds();
     }
 

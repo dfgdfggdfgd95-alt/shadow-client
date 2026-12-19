@@ -19,6 +19,7 @@ public final class Snowfall extends Feature {
 
     public Snowfall() {
         super("Snowfall", "Client-side snow and near-ground flurries", Category.VISUAL, -1);
+        enableByDefault();
     }
 
     @Override

@@ -15,6 +15,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public final class AimAssist extends Feature {
+    private static final double[] FALLBACK_AIM_HEIGHTS = {0.5, 0.25};
+
     private final NumberSetting range = add(new NumberSetting("Range", 5.0, 1.0, 8.0, 0.1));
     private final NumberSetting fov = add(new NumberSetting("FOV", 100.0, 5.0, 360.0, 5.0));
     private final NumberSetting height = add(new NumberSetting("Height", 0.8, 0.0, 1.0, 0.05));
@@ -67,27 +69,27 @@ public final class AimAssist extends Feature {
             if (!Targets.combatValid(e, players.get(), mobs.get())) {
                 continue;
             }
-            double px = e.getX();
-            double py = e.getY() + e.getBbHeight() * aimHeight;
-            double pz = e.getZ();
-            double dx = px - eye.x;
-            double dy = py - eye.y;
-            double dz = pz - eye.z;
+            double dx = e.getX() - eye.x;
+            double dy = e.getY() + e.getBbHeight() * aimHeight - eye.y;
+            double dz = e.getZ() - eye.z;
             if (dx * dx + dy * dy + dz * dz > maxRangeSq) {
                 continue;
             }
-            rotations(dx, dy, dz);
-            double angle = Math.hypot(Mth.wrapDegrees(wantYaw - yaw), wantPitch - pitch);
-            if (angle > halfFov || angle >= bestAngle) {
-                continue;
+            for (int pointIndex = -1; pointIndex < FALLBACK_AIM_HEIGHTS.length; pointIndex++) {
+                double targetHeight = pointIndex < 0 ? aimHeight : FALLBACK_AIM_HEIGHTS[pointIndex];
+                Vec3 point = new Vec3(e.getX(), e.getY() + e.getBbHeight() * targetHeight, e.getZ());
+                if (lineOfSight.get() && !hasLineOfSight(mc, player, eye, point)) {
+                    continue;
+                }
+                rotations(point.x - eye.x, point.y - eye.y, point.z - eye.z);
+                double angle = Math.hypot(Mth.wrapDegrees(wantYaw - yaw), wantPitch - pitch);
+                if (angle > halfFov || angle >= bestAngle) {
+                    continue;
+                }
+                bestPoint = point;
+                bestTarget = e;
+                bestAngle = angle;
             }
-            Vec3 point = new Vec3(px, py, pz);
-            if (lineOfSight.get() && !hasLineOfSight(mc, player, eye, point)) {
-                continue;
-            }
-            bestPoint = point;
-            bestTarget = e;
-            bestAngle = angle;
         }
         if (bestPoint == null) {
             return;

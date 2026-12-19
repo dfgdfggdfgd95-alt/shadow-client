@@ -46,7 +46,9 @@ public final class FpsBoost extends Feature {
     public void onSettingChanged() {
         Minecraft mc = Minecraft.getInstance();
         restore(mc);
-        apply(mc);
+        if (isEnabled()) {
+            apply(mc);
+        }
     }
 
     private void apply(Minecraft mc) {

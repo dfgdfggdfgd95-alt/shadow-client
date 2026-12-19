@@ -19,6 +19,8 @@ public final class HudOverlay extends Feature {
     private final BoolSetting coordinates = add(new BoolSetting("Coordinates", true));
     private final BoolSetting fpsCounter = add(new BoolSetting("FPS counter", true));
     private final BoolSetting background = add(new BoolSetting("HUD background", true));
+    private final BoolSetting keystrokes = add(new BoolSetting("Keystrokes", true));
+    private final BoolSetting ukrainianLanguage = add(new BoolSetting("Ukrainian language", true));
 
     private Feature[] sorted = new Feature[0];
     private int[] widths = new int[0];
@@ -33,6 +35,15 @@ public final class HudOverlay extends Feature {
     @Override
     public boolean listed() {
         return false;
+    }
+
+    public boolean useUkrainianLanguage() {
+        return ukrainianLanguage.get();
+    }
+
+    @Override
+    public void onSettingChanged() {
+        Translations.setUkrainian(ukrainianLanguage.get());
     }
 
     @Override
@@ -60,6 +71,16 @@ public final class HudOverlay extends Feature {
         if (fpsCounter.get()) {
             drawInfo(g, font, Translations.get("hud.fps"), Integer.toString(mc.getFps()), infoY);
         }
+        if (keystrokes.get()) {
+            int x = 4;
+            int y = g.guiHeight() - 42;
+            drawKey(g, font, "W", mc.options.keyUp.isDown(), x + 17, y);
+            drawKey(g, font, "A", mc.options.keyLeft.isDown(), x, y + 14);
+            drawKey(g, font, "S", mc.options.keyDown.isDown(), x + 17, y + 14);
+            drawKey(g, font, "D", mc.options.keyRight.isDown(), x + 34, y + 14);
+            drawKey(g, font, "J", mc.options.keyAttack.isDown(), x + 56, y);
+            drawKey(g, font, "K", mc.options.keyUse.isDown(), x + 56, y + 14);
+        }
         if (list.get()) {
             if (builtVersion != FeatureManager.version()) {
                 rebuild(font);
@@ -86,6 +107,16 @@ public final class HudOverlay extends Feature {
             g.fill(4, y, 5, y + 12, Colors.ACCENT);
         }
         g.drawString(font, text, background.get() ? 8 : 4, y + 2, Colors.WHITE, true);
+    }
+
+    private void drawKey(GuiGraphics g, Font font, String label, boolean pressed, int x, int y) {
+        int fill = pressed ? 0xCC6D45B8 : 0xAA101018;
+        g.fill(x, y, x + 15, y + 12, fill);
+        if (!pressed && background.get()) {
+            g.fill(x, y + 11, x + 15, y + 12, 0x99505060);
+        }
+        int textColor = pressed ? Colors.WHITE : 0xFFB8B8C8;
+        g.drawString(font, label, x + (15 - font.width(label)) / 2, y + 2, textColor, true);
     }
 
     private void rebuild(Font font) {
