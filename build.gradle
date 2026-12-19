@@ -6,8 +6,11 @@ plugins {
 repositories {
 }
 
-version = project.version
-group = project.group
+def modVersion = providers.gradleProperty("version").get()
+def modGroup = providers.gradleProperty("group").get()
+
+version = modVersion
+group = modGroup
 
 base {
     archivesName = 'shadowclient'
@@ -32,9 +35,9 @@ dependencies {
 }
 
 processResources {
-    inputs.property "version", project.version
+    inputs.property "version", modVersion
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "version": modVersion
     }
 }
 

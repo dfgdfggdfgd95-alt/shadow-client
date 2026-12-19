@@ -16,8 +16,11 @@ import com.example.shadowclient.feature.performance.FpsBoost;
 import com.example.shadowclient.feature.visual.Esp;
 import com.example.shadowclient.feature.visual.Fullbright;
 import com.example.shadowclient.feature.visual.HudOverlay;
+import com.example.shadowclient.feature.visual.Snowfall;
 import com.example.shadowclient.feature.visual.TargetHud;
 import com.example.shadowclient.feature.visual.Tracers;
+import com.example.shadowclient.util.Targets;
+import com.example.shadowclient.util.Translations;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -53,10 +56,16 @@ public final class FeatureManager {
         list.add(new Fullbright());
         list.add(new TargetHud());
         list.add(new HudOverlay());
+        list.add(new Snowfall());
         list.add(new FpsBoost());
         list.add(new ClickGuiFeature());
         features = list.toArray(new Feature[0]);
         load();
+        for (Feature feature : features) {
+            if (feature instanceof HudOverlay hud) {
+                Translations.setUkrainian(hud.useUkrainianLanguage());
+            }
+        }
         rebuildBinds();
     }
 
@@ -102,6 +111,7 @@ public final class FeatureManager {
             }
         }
         pollBinds(mc);
+        Targets.clearCombatAimTarget();
         for (Feature f : features) {
             if (f.isEnabled()) {
                 f.onTick(mc);

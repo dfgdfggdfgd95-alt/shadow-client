@@ -10,6 +10,8 @@ import com.example.shadowclient.feature.client.ClickGuiFeature;
 import com.example.shadowclient.feature.setting.BoolSetting;
 import com.example.shadowclient.feature.setting.NumberSetting;
 import com.example.shadowclient.feature.setting.Setting;
+import com.example.shadowclient.util.Draw;
+import com.example.shadowclient.util.Translations;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -21,7 +23,7 @@ import net.minecraft.network.chat.Component;
 
 public final class ClickGuiScreen extends Screen {
     private static final Category[] CATEGORIES = Category.values();
-    private static final int PANEL_W = 124;
+    private static final int PANEL_W = 144;
     private static final int HEADER_H = 16;
     private static final int ROW_H = 13;
     private static final int GAP = 8;
@@ -125,11 +127,13 @@ public final class ClickGuiScreen extends Screen {
         for (int c = 0; c < CATEGORIES.length; c++) {
             int x = LEFT + c * (PANEL_W + GAP);
             g.fill(x, TOP, x + PANEL_W, panelBottom[c], COL_BG);
+            Draw.outline(g, x, TOP, x + PANEL_W, panelBottom[c],
+                    Translations.pulse(COL_ACCENT, 30, 90, c * 0.45));
         }
         for (int i = 0; i < rowCount; i++) {
             drawRow(g, font, rows[i], mouseX, mouseY);
         }
-        String hint = "Left click: on/off   Right click: settings   Middle click: keybind   Esc: close";
+        String hint = Translations.get("gui.hint");
         g.drawString(font, hint, (width - font.width(hint)) / 2, height - 14, COL_DIM, true);
     }
 
@@ -142,8 +146,8 @@ public final class ClickGuiScreen extends Screen {
         switch (r.type) {
             case HEADER -> {
                 g.fill(x1, y1, x2, y2, COL_HEADER);
-                g.fill(x1, y2 - 1, x2, y2, COL_ACCENT);
-                g.drawString(font, r.category.label, x1 + 6, y1 + 4, COL_TEXT, true);
+                g.fill(x1, y2 - 1, x2, y2, Translations.pulse(COL_ACCENT, 150, 255, r.x * 0.02));
+                g.drawString(font, r.category.displayLabel(), x1 + 6, y1 + 4, COL_TEXT, true);
             }
             case FEATURE -> {
                 Feature f = r.feature;
@@ -151,9 +155,10 @@ public final class ClickGuiScreen extends Screen {
                     g.fill(x1, y1, x2, y2, COL_HOVER);
                 }
                 if (f.isEnabled()) {
-                    g.fill(x1, y1, x1 + 2, y2, COL_ACCENT);
+                    g.fill(x1, y1, x1 + 2, y2, Translations.pulse(COL_ACCENT, 150, 255, r.y * 0.03));
                 }
-                g.drawString(font, f.name, x1 + 6, y1 + 3, f.isEnabled() ? COL_ACCENT : COL_TEXT, true);
+                String featureName = f.displayName();
+                g.drawString(font, featureName, x1 + 6, y1 + 3, f.isEnabled() ? COL_ACCENT : COL_TEXT, true);
                 String bind = listening == f ? "..." : (f.key() >= 0 ? f.keyLabel() : "");
                 if (!bind.isEmpty()) {
                     g.drawString(font, bind, x2 - 6 - font.width(bind), y1 + 3, COL_DIM, false);
@@ -164,8 +169,8 @@ public final class ClickGuiScreen extends Screen {
                 if (hover) {
                     g.fill(x1, y1, x2, y2, COL_HOVER);
                 }
-                g.drawString(font, b.name, x1 + 10, y1 + 3, COL_TEXT, true);
-                String state = b.get() ? "ON" : "OFF";
+                g.drawString(font, b.displayName(), x1 + 10, y1 + 3, COL_TEXT, true);
+                String state = Translations.get(b.get() ? "gui.on" : "gui.off");
                 g.drawString(font, state, x2 - 6 - font.width(state), y1 + 3, b.get() ? COL_ON : COL_OFF, true);
             }
             case NUMBER -> {
@@ -174,7 +179,7 @@ public final class ClickGuiScreen extends Screen {
                 int tx2 = x2 - 4;
                 g.fill(tx1, y1 + 1, tx2, y2 - 1, COL_TRACK);
                 g.fill(tx1, y1 + 1, tx1 + (int) ((tx2 - tx1) * n.fraction()), y2 - 1, COL_FILL);
-                g.drawString(font, n.name, x1 + 8, y1 + 3, COL_TEXT, true);
+                g.drawString(font, n.displayName(), x1 + 8, y1 + 3, COL_TEXT, true);
                 g.drawString(font, n.text(), x2 - 8 - font.width(n.text()), y1 + 3, COL_TEXT, true);
             }
             case BIND -> {
@@ -182,8 +187,8 @@ public final class ClickGuiScreen extends Screen {
                 if (hover) {
                     g.fill(x1, y1, x2, y2, COL_HOVER);
                 }
-                g.drawString(font, "Keybind", x1 + 10, y1 + 3, COL_TEXT, true);
-                String bind = listening == f ? "press a key..." : f.keyLabel();
+                g.drawString(font, Translations.get("gui.keybind"), x1 + 10, y1 + 3, COL_TEXT, true);
+                String bind = listening == f ? Translations.get("gui.press_key") : f.keyLabel();
                 g.drawString(font, bind, x2 - 6 - font.width(bind), y1 + 3,
                         listening == f ? COL_ACCENT : COL_DIM, true);
             }
@@ -222,9 +227,7 @@ public final class ClickGuiScreen extends Screen {
                     if (button == 0) {
                         BoolSetting b = (BoolSetting) r.setting;
                         b.toggle();
-                        if (f.isEnabled()) {
-                            f.onSettingChanged();
-                        }
+                        f.onSettingChanged();
                     }
                 }
                 case NUMBER -> {
@@ -258,7 +261,7 @@ public final class ClickGuiScreen extends Screen {
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
         if (dragging != null) {
-            if (dragFeature != null && dragFeature.isEnabled()) {
+            if (dragFeature != null) {
                 dragFeature.onSettingChanged();
             }
             dragging = null;
