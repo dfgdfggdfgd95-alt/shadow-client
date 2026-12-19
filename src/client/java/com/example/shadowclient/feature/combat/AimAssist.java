@@ -59,6 +59,7 @@ public final class AimAssist extends Feature {
         double maxRangeSq = range.get() * range.get();
         double aimHeight = height.get();
         Vec3 bestPoint = null;
+        Entity bestTarget = null;
         double bestAngle = Double.MAX_VALUE;
 
         for (int i = 0; i < Targets.count; i++) {
@@ -85,12 +86,14 @@ public final class AimAssist extends Feature {
                 continue;
             }
             bestPoint = point;
+            bestTarget = e;
             bestAngle = angle;
         }
         if (bestPoint == null) {
             return;
         }
 
+        Targets.setCombatAimTarget(bestTarget);
         rotations(bestPoint.x - eye.x, bestPoint.y - eye.y, bestPoint.z - eye.z);
         float deltaYaw = Mth.wrapDegrees(wantYaw - yaw);
         float deltaPitch = wantPitch - pitch;

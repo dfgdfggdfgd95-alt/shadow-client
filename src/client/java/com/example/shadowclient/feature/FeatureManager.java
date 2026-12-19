@@ -18,6 +18,7 @@ import com.example.shadowclient.feature.visual.Fullbright;
 import com.example.shadowclient.feature.visual.HudOverlay;
 import com.example.shadowclient.feature.visual.TargetHud;
 import com.example.shadowclient.feature.visual.Tracers;
+import com.example.shadowclient.util.Targets;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -102,6 +103,7 @@ public final class FeatureManager {
             }
         }
         pollBinds(mc);
+        Targets.clearCombatAimTarget();
         for (Feature f : features) {
             if (f.isEnabled()) {
                 f.onTick(mc);

@@ -10,7 +10,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.phys.EntityHitResult;
 
 public final class TriggerBot extends Feature {
     private final NumberSetting cooldown = add(new NumberSetting("Cooldown", 0.95, 0.0, 1.0, 0.01));
@@ -23,6 +22,16 @@ public final class TriggerBot extends Feature {
     }
 
     @Override
+    public boolean needsTargets() {
+        return true;
+    }
+
+    @Override
+    public boolean needsMobs() {
+        return mobs.get();
+    }
+
+    @Override
     public void onTick(Minecraft mc) {
         LocalPlayer player = mc.player;
         if (player == null || mc.level == null || mc.gameMode == null || mc.screen != null || !player.isAlive()) {
@@ -31,12 +40,8 @@ public final class TriggerBot extends Feature {
         if (skipWhileUsing.get() && player.isUsingItem()) {
             return;
         }
-        if (!(mc.hitResult instanceof EntityHitResult hit)) {
-            return;
-        }
-        Entity target = hit.getEntity();
-        if (!Targets.combatValid(target, players.get(), mobs.get())
-                || player.getAttackStrengthScale(0.0F) < cooldown.getF()) {
+        Entity target = Targets.combatTargetOnLook(mc, 3.0, players.get(), mobs.get());
+        if (target == null || player.getAttackStrengthScale(0.0F) < cooldown.getF()) {
             return;
         }
         mc.gameMode.attack(player, target);
