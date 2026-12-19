@@ -3,6 +3,7 @@ package com.example.shadowclient.feature;
 import java.util.Arrays;
 
 import com.example.shadowclient.feature.setting.Setting;
+import com.example.shadowclient.util.Translations;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.platform.InputConstants;
@@ -14,6 +15,7 @@ public abstract class Feature {
     public final String name;
     public final String description;
     public final Category category;
+    private final String translationKey;
     private final int defaultKey;
     private Setting[] settings = new Setting[0];
     private boolean enabled;
@@ -25,6 +27,7 @@ public abstract class Feature {
         this.name = name;
         this.description = description;
         this.category = category;
+        translationKey = "feature." + Translations.key(name);
         this.defaultKey = defaultKey;
         key = defaultKey;
     }
@@ -42,6 +45,14 @@ public abstract class Feature {
 
     public final Setting[] settings() {
         return settings;
+    }
+
+    public final String displayName() {
+        return Translations.get(translationKey);
+    }
+
+    public final String displayDescription() {
+        return Translations.get(translationKey + ".description");
     }
 
     public final boolean isEnabled() {

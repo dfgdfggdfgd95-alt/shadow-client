@@ -6,6 +6,7 @@ import com.example.shadowclient.feature.Feature;
 import com.example.shadowclient.feature.FeatureManager;
 import com.example.shadowclient.feature.setting.BoolSetting;
 import com.example.shadowclient.util.Colors;
+import com.example.shadowclient.util.Translations;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -35,8 +36,11 @@ public final class HudOverlay extends Feature {
         Font font = mc.font;
         if (watermark.get()) {
             int w = font.width(ShadowClient.NAME);
-            g.fill(4, 4, 4 + w + 12, 17, 0xAA101018);
-            g.fill(4, 4, 6, 17, Colors.ACCENT);
+            int right = 4 + w + 12;
+            g.fill(4, 4, right, 17, 0xAA101018);
+            g.fill(4, 4, 6, 17, Translations.pulse(Colors.ACCENT, 175, 255, 0.0));
+            int shimmerX = 4 + (int) ((System.currentTimeMillis() / 18L) % (w + 8));
+            g.fill(shimmerX, 4, Math.min(shimmerX + 2, right), 17, 0x30FFFFFF);
             g.drawString(font, ShadowClient.NAME, 10, 7, Colors.WHITE, true);
         }
         if (list.get()) {
@@ -46,10 +50,10 @@ public final class HudOverlay extends Feature {
             int right = g.guiWidth() - 4;
             int y = 4;
             for (int i = 0; i < count; i++) {
-                int w = widths[i];
+                int w = font.width(sorted[i].displayName());
                 g.fill(right - w - 8, y, right, y + 11, 0x99101018);
-                g.fill(right - 2, y, right, y + 11, Colors.ACCENT);
-                g.drawString(font, sorted[i].name, right - w - 5, y + 2, Colors.ACCENT, true);
+                g.fill(right - 2, y, right, y + 11, Translations.pulse(Colors.ACCENT, 150, 255, i * 0.35));
+                g.drawString(font, sorted[i].displayName(), right - w - 5, y + 2, Colors.ACCENT, true);
                 y += 11;
             }
         }
@@ -65,7 +69,7 @@ public final class HudOverlay extends Feature {
         for (Feature f : all) {
             if (f.isEnabled() && f.listed()) {
                 sorted[n] = f;
-                widths[n] = font.width(f.name);
+                widths[n] = font.width(f.displayName());
                 n++;
             }
         }
