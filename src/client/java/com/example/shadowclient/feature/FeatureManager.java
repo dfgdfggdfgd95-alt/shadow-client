@@ -16,6 +16,7 @@ import com.example.shadowclient.feature.performance.FpsBoost;
 import com.example.shadowclient.feature.visual.Esp;
 import com.example.shadowclient.feature.visual.Fullbright;
 import com.example.shadowclient.feature.visual.HudOverlay;
+import com.example.shadowclient.feature.visual.Snowfall;
 import com.example.shadowclient.feature.visual.TargetHud;
 import com.example.shadowclient.feature.visual.Tracers;
 import com.example.shadowclient.util.Targets;
@@ -54,6 +55,7 @@ public final class FeatureManager {
         list.add(new Fullbright());
         list.add(new TargetHud());
         list.add(new HudOverlay());
+        list.add(new Snowfall());
         list.add(new FpsBoost());
         list.add(new ClickGuiFeature());
         features = list.toArray(new Feature[0]);

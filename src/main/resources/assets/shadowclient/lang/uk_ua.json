@@ -17,8 +17,10 @@
   "shadowclient.feature.target_hud.description": "Ім'я та здоров'я цілі",
   "shadowclient.feature.hud": "HUD",
   "shadowclient.feature.hud.description": "Водяний знак і список увімкнених функцій",
+  "shadowclient.feature.snowfall": "Снігопад",
+  "shadowclient.feature.snowfall.description": "Клієнтський снігопад і снігові вихори біля землі",
   "shadowclient.feature.fps_boost": "Більше FPS",
-  "shadowclient.feature.fps_boost.description": "Полегшені налаштування графіки",
+  "shadowclient.feature.fps_boost.description": "Зменшує хмари, частинки й дальність промальовування",
   "shadowclient.feature.click_gui": "Меню клієнта",
   "shadowclient.feature.click_gui.description": "Відкриває меню Shadow Client",
   "shadowclient.setting.range": "Дальність",
@@ -38,6 +40,12 @@
   "shadowclient.setting.no_chunk_fade_in": "Без анімації",
   "shadowclient.setting.watermark": "Логотип",
   "shadowclient.setting.function_list": "Список",
+  "shadowclient.setting.coordinates": "Координати",
+  "shadowclient.setting.fps_counter": "Лічильник FPS",
+  "shadowclient.setting.hud_background": "Тло HUD",
+  "shadowclient.setting.snow_density": "Щільність снігу",
+  "shadowclient.setting.ground_snow": "Сніг біля землі",
+  "shadowclient.setting.reduce_particles": "Менше частинок",
   "shadowclient.setting.health_bar": "Шкала здоров'я",
   "shadowclient.setting.names": "Імена",
   "shadowclient.setting.hue": "Відтінок",
@@ -46,5 +54,7 @@
   "shadowclient.gui.on": "УВІМК.",
   "shadowclient.gui.off": "ВИМК.",
   "shadowclient.gui.keybind": "Клавіша",
-  "shadowclient.gui.press_key": "натисніть клавішу..."
+  "shadowclient.gui.press_key": "натисніть клавішу...",
+  "shadowclient.hud.coordinates": "XYZ",
+  "shadowclient.hud.fps": "FPS"
 }

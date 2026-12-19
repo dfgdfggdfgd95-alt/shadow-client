@@ -17,8 +17,10 @@
   "shadowclient.feature.target_hud.description": "Name and health of your target",
   "shadowclient.feature.hud": "HUD",
   "shadowclient.feature.hud.description": "Watermark and the list of enabled functions",
+  "shadowclient.feature.snowfall": "Snowfall",
+  "shadowclient.feature.snowfall.description": "Client-side snow and near-ground flurries",
   "shadowclient.feature.fps_boost": "FPS Boost",
-  "shadowclient.feature.fps_boost.description": "Lighter video settings while enabled",
+  "shadowclient.feature.fps_boost.description": "Reduces clouds, particles, render distance and chunk fade-in",
   "shadowclient.feature.click_gui": "Click GUI",
   "shadowclient.feature.click_gui.description": "Opens the Shadow Client menu",
   "shadowclient.setting.range": "Range",
@@ -38,6 +40,12 @@
   "shadowclient.setting.no_chunk_fade_in": "No chunk fade-in",
   "shadowclient.setting.watermark": "Watermark",
   "shadowclient.setting.function_list": "Function list",
+  "shadowclient.setting.coordinates": "Coordinates",
+  "shadowclient.setting.fps_counter": "FPS counter",
+  "shadowclient.setting.hud_background": "HUD background",
+  "shadowclient.setting.snow_density": "Snow density",
+  "shadowclient.setting.ground_snow": "Ground snow",
+  "shadowclient.setting.reduce_particles": "Reduce particles",
   "shadowclient.setting.health_bar": "Health bar",
   "shadowclient.setting.names": "Names",
   "shadowclient.setting.hue": "Hue",
@@ -46,5 +54,7 @@
   "shadowclient.gui.on": "ON",
   "shadowclient.gui.off": "OFF",
   "shadowclient.gui.keybind": "Keybind",
-  "shadowclient.gui.press_key": "press a key..."
+  "shadowclient.gui.press_key": "press a key...",
+  "shadowclient.hud.coordinates": "XYZ",
+  "shadowclient.hud.fps": "FPS"
 }
