@@ -8,7 +8,7 @@ import com.example.shadowclient.feature.setting.NumberSetting;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
-import net.minecraft.client.ParticleStatus;
+import net.minecraft.server.level.ParticleStatus;
 
 public final class FpsBoost extends Feature {
     private final BoolSetting clouds = add(new BoolSetting("Clouds off", true));
